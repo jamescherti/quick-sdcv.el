@@ -151,6 +151,16 @@ To specify a list of dictionaries (NOT RECOMMENDED. It is better to let sdcv sho
                                             "stardict-eng_eng_main"))
 ```
 
+To customize the behavior of displaying *quick-sdcv*:
+```elisp
+;; See also `C-h f display-buffer' for more options.
+(setq quick-sdcv-buffer-display-action
+	'((display-buffer-in-side-window)
+	(side . bottom)
+	(window-min-height . 10)
+	(window-max-height . 30)
+    (slot . 0))
+```
 ## Frequently asked question
 
 ### Why not dictd?

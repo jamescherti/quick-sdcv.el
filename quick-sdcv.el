@@ -115,6 +115,16 @@ This can be customized with: `quick-sdcv-buffer-name-prefix',
   :type 'string
   :group 'quick-sdcv)
 
+(defcustom quick-sdcv-buffer-display-action
+  '((display-buffer-in-side-window)
+    (side . bottom)
+    (window-min-height . 10)
+    (window-max-height . 30)
+    (slot . 0))
+  "Action used to display the sdcv buffer."
+  :type 'sexp
+  :group 'quick-sdcv)
+
 (defcustom quick-sdcv-program "sdcv"
   "Path to sdcv."
   :type 'file
@@ -434,7 +444,7 @@ The result will be displayed in a buffer."
                          quick-sdcv-current-translate-object)))
             (if quick-sdcv-select-window
                 (pop-to-buffer buffer)
-              (display-buffer buffer))))))))
+              (display-buffer buffer quick-sdcv-buffer-display-action))))))))
 
 (defun quick-sdcv--translate-result (word dictionary-list)
   "Search for WORD in DICTIONARY-LIST. Return grouped string of results."
